@@ -1,0 +1,42 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/rustpress-core",
+  "crates/rustpress-hooks",
+  "crates/rustpress-db",
+  "crates/rustpress-theme",
+  "crates/rustpress-wasm",
+  "crates/rustpress-api",
+]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+authors = ["WPRustCore Contributors"]
+repository = "https://example.invalid/wprustcore"
+
+[workspace.dependencies]
+# Async/runtime
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "sync", "time"] }
+async-trait = "0.1"
+
+# Web
+axum = "0.7"
+
+# Data
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "mysql", "macros", "chrono", "uuid", "json"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Errors / logging
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Domain types
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
