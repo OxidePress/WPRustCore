@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ site.name }}{% endblock %}
+{% block content %}
+  {% if posts | length == 0 %}
+    <p>No posts found.</p>
+  {% endif %}
+  {% for post in posts %}
+    <article class="post">
+      <h2><a href="{{ post.link | safe }}">{{ post.title }}</a></h2>
+      <p class="meta">{{ post.date_gmt }} · {{ post.status }} · {{ post.post_type }}</p>
+      <div class="excerpt">{{ post.excerpt | default(post.content) }}</div>
+    </article>
+  {% endfor %}
+{% endblock %}
