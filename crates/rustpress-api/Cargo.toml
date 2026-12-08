@@ -1,0 +1,36 @@
+[package]
+name = "rustpress-api"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Axum API surface for WPRustCore"
+
+[dependencies]
+rustpress-core = { path = "../rustpress-core" }
+rustpress-hooks = { path = "../rustpress-hooks" }
+rustpress-db = { path = "../rustpress-db" }
+rustpress-theme = { path = "../rustpress-theme" }
+rustpress-wasm = { path = "../rustpress-wasm" }
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+async-trait.workspace = true
+chrono.workspace = true
+jsonwebtoken = "9"
+argon2 = "0.5"
+password-hash = "0.5"
+base64 = "0.22"
+md5 = "0.7"
+rand_core = { version = "0.6", features = ["getrandom"] }
+uuid.workspace = true
+tower-http = { version = "0.5", features = ["trace"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
