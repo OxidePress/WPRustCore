@@ -1,0 +1,21 @@
+[package]
+name = "rustpress-wasm"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Wasmtime-based dynamic plugin runtime for WPRustCore"
+
+[dependencies]
+rustpress-core = { path = "../rustpress-core" }
+rustpress-hooks = { path = "../rustpress-hooks" }
+wasmtime = "27"
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+anyhow.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+wat = "1"
